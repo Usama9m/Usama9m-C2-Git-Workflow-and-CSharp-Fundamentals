@@ -10,6 +10,25 @@ if (isValid)
 {
     /// rule 1
     decimal NetSales = grossSales - returnedProducts;
+    decimal TargetAchievement = (NetSales / monthlyTarget) * 100;
+    decimal CommissionRate = 0m;
+    if (TargetAchievement<50)
+    {
+        CommissionRate = 0m;
+    }
+    else if (TargetAchievement >= 50 && TargetAchievement < 100)
+    {
+        CommissionRate = 0.02m;
+    }
+    else if (TargetAchievement >= 100 && TargetAchievement < 150)
+    {
+        CommissionRate = 0.05m;
+    }
+    else if (TargetAchievement >= 150)
+    {
+        CommissionRate = 0.8m;
+    }
+    decimal OriginalCommission = NetSales * CommissionRate;
 
     Console.WriteLine("==================================================");
     Console.WriteLine("        MONTHLY SALES COMPENSATION REPORT");
