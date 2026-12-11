@@ -26,7 +26,7 @@ if (isValid)
     }
     else if (TargetAchievement >= 150m)
     {
-        CommissionRate = 0.8m;
+        CommissionRate = 0.08m;
     }
     decimal OriginalCommission = NetSales * CommissionRate;
     decimal returnRate;
@@ -39,10 +39,10 @@ if (isValid)
         returnRate = 0m;
     }else
     {
-        returnRate = (returnedProducts / grossSales) * 100;
+        returnRate = (returnedProducts / grossSales) * 100m;
     }
 
-    if (returnRate > 10)
+    if (returnRate > 10m)
     {
         commissionDeduction = OriginalCommission * 0.5m;
     }
@@ -54,7 +54,7 @@ if (isValid)
     decimal performanceBonus = 0m;
     if (TargetAchievement>=150m && returnRate <=5m)
     {
-        performanceBonus = 2000;
+        performanceBonus = 2000m;
 
     }
     else { 
