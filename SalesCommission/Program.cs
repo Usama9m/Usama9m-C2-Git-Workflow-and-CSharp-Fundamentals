@@ -31,6 +31,8 @@ if (isValid)
     decimal OriginalCommission = NetSales * CommissionRate;
     decimal returnRate;
     decimal commissionDeduction = 0m;
+
+    ///Fix division by zero when gross sales is zero
     if (grossSales == 0)
     {
 
