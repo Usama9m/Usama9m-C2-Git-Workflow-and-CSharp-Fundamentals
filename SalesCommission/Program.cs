@@ -51,7 +51,15 @@ if (isValid)
 
 
 
+    decimal performanceBonus = 0m;
+    if (TargetAchievement>=150m && returnRate <=5m)
+    {
+        performanceBonus = 2000;
 
+    }
+    else { 
+        performanceBonus = 0m;
+    }
 
 
     if (basicSalary< 0)
@@ -79,7 +87,7 @@ if (isValid)
         errorMessage = "Monthly target must be greater than zero.";
     }
 
-
+    decimal FinalCompensation = basicSalary + FinalCommission + performanceBonus;
 
 
     Console.WriteLine("==================================================");
@@ -97,6 +105,7 @@ if (isValid)
     Console.WriteLine($"Original Commission: {OriginalCommission:N2}");
     Console.WriteLine($"Commission Deduction: {commissionDeduction:N2}");
     Console.WriteLine($"Final Commission: {FinalCommission:N2}");
+    Console.WriteLine($"Performance Bonus: {performanceBonus:N2}");
 
     Console.WriteLine("==================================================");
 
