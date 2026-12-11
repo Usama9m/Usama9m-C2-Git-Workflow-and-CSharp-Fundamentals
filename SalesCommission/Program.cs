@@ -10,21 +10,21 @@ if (isValid)
 {
     /// rule 1
     decimal NetSales = grossSales - returnedProducts;
-    decimal TargetAchievement = (NetSales / monthlyTarget) * 100;
+    decimal TargetAchievement = (NetSales / monthlyTarget) * 100m;
     decimal CommissionRate = 0m;
-    if (TargetAchievement<50)
+    if (TargetAchievement<50m)
     {
         CommissionRate = 0m;
     }
-    else if (TargetAchievement >= 50 && TargetAchievement < 100)
+    else if (TargetAchievement >= 50m && TargetAchievement < 100m)
     {
         CommissionRate = 0.02m;
     }
-    else if (TargetAchievement >= 100 && TargetAchievement < 150)
+    else if (TargetAchievement >= 100m && TargetAchievement < 150m)
     {
         CommissionRate = 0.05m;
     }
-    else if (TargetAchievement >= 150)
+    else if (TargetAchievement >= 150m)
     {
         CommissionRate = 0.8m;
     }
@@ -57,12 +57,12 @@ if (isValid)
         isValid = false;
         errorMessage = "Basic salary cannot be negative.";
     }
-    else if (grossSales < 0)
+    else if (grossSales < 0m)
     {
         isValid = false;
         errorMessage = "Gross sales cannot be negative.";
     }
-    else if (returnedProducts < 0)
+    else if (returnedProducts < 0m )
     {
         isValid = false;
         errorMessage = "Returned products cannot be negative.";
@@ -71,7 +71,7 @@ if (isValid)
     {
         isValid = false;
         errorMessage = "Returned products value cannot exceed gross sales.";
-    }else if (monthlyTarget <= 0)
+    }else if (monthlyTarget <= 0m)
     {
         isValid = false;
         errorMessage = "Monthly target must be greater than zero.";
@@ -83,9 +83,9 @@ if (isValid)
     Console.WriteLine("==================================================");
     Console.WriteLine("        MONTHLY SALES COMPENSATION REPORT");
     Console.WriteLine("==================================================");
-    Console.WriteLine($"Employee Name          : {employeeName}");
-    Console.WriteLine($"Net Sales              : {NetSales} EGP");
-   
+    Console.WriteLine($"Employee Name: {employeeName}");
+    Console.WriteLine($"Basic Salary: {basicSalary:N2}");
+    
     Console.WriteLine("==================================================");
 
 }
