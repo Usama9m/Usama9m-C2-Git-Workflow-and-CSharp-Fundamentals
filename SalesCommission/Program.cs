@@ -29,9 +29,30 @@ if (isValid)
         CommissionRate = 0.8m;
     }
     decimal OriginalCommission = NetSales * CommissionRate;
+    decimal returnRate;
+    decimal commissionDeduction = 0m;
+    if (grossSales == 0)
+    {
+
+        returnRate = 0m;
+    }else
+    {
+        returnRate = (returnedProducts / grossSales) * 100;
+    }
+
+    if (returnRate > 10)
+    {
+        commissionDeduction = OriginalCommission * 0.5m;
+    }
+
+    decimal FinalCommission = OriginalCommission - commissionDeduction;
 
 
-    if(basicSalary< 0)
+
+
+
+
+    if (basicSalary< 0)
     {
         isValid = false;
         errorMessage = "Basic salary cannot be negative.";
