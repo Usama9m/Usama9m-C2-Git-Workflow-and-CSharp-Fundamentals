@@ -54,7 +54,7 @@ if (isValid)
     decimal performanceBonus = 0m;
     if (TargetAchievement>=150m && returnRate <=5m)
     {
-        performanceBonus = 2000;
+        performanceBonus = 3000m;
 
     }
     else { 
